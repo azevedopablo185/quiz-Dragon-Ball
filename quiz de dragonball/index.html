@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ff9d00">
+  <meta name="description" content="Quiz completo de Dragon Ball com mais de 50 questões.">
+  <title>Dragon Ball Quiz</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="sky-orbs" aria-hidden="true">
+    <span></span><span></span><span></span>
+  </div>
+
+  <main class="app-shell">
+    <section class="screen active" id="startScreen">
+      <header class="brand">
+        <div class="brand-dragon" aria-hidden="true">龍</div>
+        <div>
+          <p>QUIZ</p>
+          <h1>DRAGON BALL</h1>
+        </div>
+      </header>
+
+      <div class="start-card">
+        <div class="hero-badge"><span>⚡</span> 60 DESAFIOS</div>
+        <h2>Seu poder está<br><span>realmente</span> preparado?</h2>
+        <p>Responda 10 perguntas aleatórias. Veja se acertou após cada resposta e confira o gabarito completo no final.</p>
+
+        <form id="startForm">
+          <label for="playerName">Qual é o seu nome?</label>
+          <div class="name-field">
+            <input id="playerName" name="playerName" maxlength="20" placeholder="Ex: Goku" autocomplete="off">
+            <button type="submit" aria-label="Iniciar quiz">→</button>
+          </div>
+        </form>
+
+        <div class="stats">
+          <div><strong>60</strong><span>Perguntas</span></div>
+          <div><strong>10</strong><span>Por partida</span></div>
+          <div><strong>∞</strong><span>Diversão</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="quizScreen">
+      <header class="quiz-header">
+        <button class="back-button" id="backButton" type="button" aria-label="Voltar ao início">←</button>
+        <div class="score-pill"><span>ENERGIA</span><strong id="scoreValue">000</strong></div>
+        <div class="round-pill"><span id="questionNumber">1</span>/10</div>
+      </header>
+
+      <div class="progress-track" role="progressbar" aria-label="Progresso do quiz" aria-valuemin="0" aria-valuemax="10" aria-valuenow="1">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+
+      <div class="question-card">
+        <span class="category" id="categoryLabel">PERSONAGENS</span>
+        <h2 id="questionText">Carregando pergunta...</h2>
+        <div class="answers" id="answers"></div>
+      </div>
+
+      <div class="feedback" id="feedback" aria-live="polite" aria-atomic="true" hidden>
+        <p id="feedbackMessage"></p>
+        <p class="correct-answer" id="correctAnswer"></p>
+        <button class="next-button" id="nextButton" type="button">Próxima pergunta <span aria-hidden="true">→</span></button>
+      </div>
+    </section>
+
+    <section class="screen" id="resultScreen">
+      <header class="brand compact">
+        <div class="brand-dragon" aria-hidden="true">龍</div>
+        <div><p>RESULTADO</p><h1>DRAGON BALL</h1></div>
+      </header>
+
+      <div class="result-card">
+        <div class="result-ring" id="resultRing">
+          <div><strong id="finalScore">0</strong><span>acertos</span></div>
+        </div>
+        <p class="result-kicker" id="resultKicker">ANÁLISE COMPLETA</p>
+        <h2 id="resultTitle">Você está evoluindo!</h2>
+        <p id="resultMessage">Continue treinando para alcançar o próximo nível.</p>
+
+        <section class="answer-review" aria-labelledby="reviewTitle">
+          <h3 id="reviewTitle">Gabarito da partida</h3>
+          <p>Confira a resposta certa e o que você marcou em cada pergunta.</p>
+          <ol class="review-list" id="answerReview"></ol>
+        </section>
+
+        <div class="result-actions">
+          <button class="primary-button" id="restartButton" type="button">Jogar novamente</button>
+          <button class="secondary-button" id="homeButton" type="button">Voltar ao início</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
